@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.0.14] — 2026-11-30
+
+### Security
+- Base image moved to Node.js 22.23.5 (security release) on Alpine 3.24 with the latest patched OS
+  packages: fixes CVE-2026-140044 (busybox), CVE-2026-107494, CVE-2026-124709, CVE-2026-121482,
+  CVE-2026-84786 and further low findings in OpenSSL (libssl3, libcrypto3).
+- Dependencies updated: cross-spawn 7.1.2 (CVE-2026-137199, CVE-2026-137197, CVE-2026-137198),
+  ws 8.23.1 (CVE-2026-140009), glob 14.0.9 (CVE-2026-137196, CVE-2026-144291) and minimatch 11.0.12
+  (CVE-2026-140008, CVE-2026-140006, CVE-2026-140007).
+- The helper container now uses Docker CLI 29.10.1 (buildx 0.39.1, Compose 5.8.1), which removes the
+  critical and most high findings of the previous helper image. Each host recreates its helper
+  container once after the update.
+- New agent image `amslertec/containly-agent:0.1.1` (also `latest`): Node.js 22.23.5, patched
+  Alpine packages and ws 8.23.1, and npm, corepack and yarn are no longer shipped in the image.
+  Trivy reports no known vulnerabilities (0.1.0: 2 critical, 45 high). Update agents with
+  `docker compose pull && docker compose up -d` (or pull and recreate the `containly-agent` container).
+
 ## [3.0.13] — 2026-11-26
 
 ### Fixed
@@ -2618,6 +2635,7 @@ the filesystem instead of in a database.
 - **i18n** — German & English; light/dark theme.
 
 [Unreleased]: https://github.com/amslertec/containly/compare/v3.0.13...HEAD
+[3.0.14]: https://github.com/amslertec/containly/compare/v3.0.13...v3.0.14
 [3.0.13]: https://github.com/amslertec/containly/compare/v3.0.12...v3.0.13
 [3.0.12]: https://github.com/amslertec/containly/compare/v3.0.11...v3.0.12
 [3.0.11]: https://github.com/amslertec/containly/compare/v3.0.10...v3.0.11
