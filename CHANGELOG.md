@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.0.15] — 2026-11-30
+
+### Fixed
+- The Updates page no longer lists Containly's own helper containers (`containly-helper…`, also those
+  of another Containly instance on the same host) and no longer tries to update them, which ended
+  with an error. Their image is pinned by Containly and each instance replaces its helper by itself
+  after its own update. An image that only helpers use no longer shows up; your own containers on
+  the same image are still checked and updated, without touching the helper.
+
+### Security
+- protobufjs 7.6.6 (CVE-2026-137194, CVE-2026-137193), a dependency of the Docker client library.
+
 ## [3.0.14] — 2026-11-30
 
 ### Security
@@ -2635,6 +2647,7 @@ the filesystem instead of in a database.
 - **i18n** — German & English; light/dark theme.
 
 [Unreleased]: https://github.com/amslertec/containly/compare/v3.0.13...HEAD
+[3.0.15]: https://github.com/amslertec/containly/compare/v3.0.14...v3.0.15
 [3.0.14]: https://github.com/amslertec/containly/compare/v3.0.13...v3.0.14
 [3.0.13]: https://github.com/amslertec/containly/compare/v3.0.12...v3.0.13
 [3.0.12]: https://github.com/amslertec/containly/compare/v3.0.11...v3.0.12
